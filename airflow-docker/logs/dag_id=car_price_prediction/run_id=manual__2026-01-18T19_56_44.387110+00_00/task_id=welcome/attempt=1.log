@@ -1,0 +1,17 @@
+[2026-01-18T19:56:47.346+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: car_price_prediction.welcome manual__2026-01-18T19:56:44.387110+00:00 [queued]>
+[2026-01-18T19:56:47.355+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: car_price_prediction.welcome manual__2026-01-18T19:56:44.387110+00:00 [queued]>
+[2026-01-18T19:56:47.356+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2026-01-18T19:56:47.375+0000] {taskinstance.py:1382} INFO - Executing <Task(BashOperator): welcome> on 2026-01-18 19:56:44.387110+00:00
+[2026-01-18T19:56:47.388+0000] {standard_task_runner.py:57} INFO - Started process 302 to run task
+[2026-01-18T19:56:47.391+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'car_price_prediction', 'welcome', 'manual__2026-01-18T19:56:44.387110+00:00', '--job-id', '14', '--raw', '--subdir', 'DAGS_FOLDER/hw_dag.py', '--cfg-path', '/tmp/tmpbsiiy1kh']
+[2026-01-18T19:56:47.396+0000] {standard_task_runner.py:85} INFO - Job 14: Subtask welcome
+[2026-01-18T19:56:47.506+0000] {task_command.py:416} INFO - Running <TaskInstance: car_price_prediction.welcome manual__2026-01-18T19:56:44.387110+00:00 [running]> on host b2202385114b
+[2026-01-18T19:56:47.609+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='car_price_prediction' AIRFLOW_CTX_TASK_ID='welcome' AIRFLOW_CTX_EXECUTION_DATE='2026-01-18T19:56:44.387110+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-18T19:56:44.387110+00:00'
+[2026-01-18T19:56:47.612+0000] {subprocess.py:63} INFO - Tmp dir root location: /tmp
+[2026-01-18T19:56:47.613+0000] {subprocess.py:75} INFO - Running command: ['/bin/bash', '-c', 'echo "welcome!"']
+[2026-01-18T19:56:47.626+0000] {subprocess.py:86} INFO - Output:
+[2026-01-18T19:56:47.628+0000] {subprocess.py:93} INFO - welcome!
+[2026-01-18T19:56:47.629+0000] {subprocess.py:97} INFO - Command exited with return code 0
+[2026-01-18T19:56:47.653+0000] {taskinstance.py:1400} INFO - Marking task as SUCCESS. dag_id=car_price_prediction, task_id=welcome, execution_date=20260118T195644, start_date=20260118T195647, end_date=20260118T195647
+[2026-01-18T19:56:47.696+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 0
+[2026-01-18T19:56:47.727+0000] {taskinstance.py:2778} INFO - 1 downstream tasks scheduled from follow-on schedule check

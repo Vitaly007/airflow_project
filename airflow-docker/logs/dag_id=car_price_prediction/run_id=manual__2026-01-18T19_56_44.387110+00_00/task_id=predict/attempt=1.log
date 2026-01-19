@@ -1,0 +1,28 @@
+[2026-01-18T19:57:26.273+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: car_price_prediction.predict manual__2026-01-18T19:56:44.387110+00:00 [queued]>
+[2026-01-18T19:57:26.281+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: car_price_prediction.predict manual__2026-01-18T19:56:44.387110+00:00 [queued]>
+[2026-01-18T19:57:26.281+0000] {taskinstance.py:1361} INFO - Starting attempt 1 of 2
+[2026-01-18T19:57:26.292+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): predict> on 2026-01-18 19:56:44.387110+00:00
+[2026-01-18T19:57:26.301+0000] {standard_task_runner.py:57} INFO - Started process 320 to run task
+[2026-01-18T19:57:26.304+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'car_price_prediction', 'predict', 'manual__2026-01-18T19:56:44.387110+00:00', '--job-id', '17', '--raw', '--subdir', 'DAGS_FOLDER/hw_dag.py', '--cfg-path', '/tmp/tmpvkrdoy4s']
+[2026-01-18T19:57:26.305+0000] {standard_task_runner.py:85} INFO - Job 17: Subtask predict
+[2026-01-18T19:57:26.349+0000] {task_command.py:416} INFO - Running <TaskInstance: car_price_prediction.predict manual__2026-01-18T19:56:44.387110+00:00 [running]> on host b2202385114b
+[2026-01-18T19:57:26.413+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='car_price_prediction' AIRFLOW_CTX_TASK_ID='predict' AIRFLOW_CTX_EXECUTION_DATE='2026-01-18T19:56:44.387110+00:00' AIRFLOW_CTX_TRY_NUMBER='1' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-18T19:56:44.387110+00:00'
+[2026-01-18T19:57:26.418+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/airflow_hw/modules/predict.py", line 18, in predict
+    model = dill.load(file)
+  File "/home/airflow/.local/lib/python3.8/site-packages/dill/_dill.py", line 287, in load
+    return Unpickler(file, ignore=ignore, **kwds).load()
+  File "/home/airflow/.local/lib/python3.8/site-packages/dill/_dill.py", line 442, in load
+    obj = StockUnpickler.load(self)
+  File "/home/airflow/.local/lib/python3.8/site-packages/dill/_dill.py", line 432, in find_class
+    return StockUnpickler.find_class(self, module, name)
+ModuleNotFoundError: No module named 'numpy._core'
+[2026-01-18T19:57:26.427+0000] {taskinstance.py:1400} INFO - Marking task as UP_FOR_RETRY. dag_id=car_price_prediction, task_id=predict, execution_date=20260118T195644, start_date=20260118T195726, end_date=20260118T195726
+[2026-01-18T19:57:26.437+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 17 for task predict (No module named 'numpy._core'; 320)
+[2026-01-18T19:57:26.480+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-01-18T19:57:26.497+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check

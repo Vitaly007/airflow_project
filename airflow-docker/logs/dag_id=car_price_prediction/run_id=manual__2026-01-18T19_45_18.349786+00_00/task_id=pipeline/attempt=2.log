@@ -1,0 +1,26 @@
+[2026-01-18T19:49:22.271+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=non-requeueable deps ti=<TaskInstance: car_price_prediction.pipeline manual__2026-01-18T19:45:18.349786+00:00 [queued]>
+[2026-01-18T19:49:22.283+0000] {taskinstance.py:1159} INFO - Dependencies all met for dep_context=requeueable deps ti=<TaskInstance: car_price_prediction.pipeline manual__2026-01-18T19:45:18.349786+00:00 [queued]>
+[2026-01-18T19:49:22.283+0000] {taskinstance.py:1361} INFO - Starting attempt 2 of 2
+[2026-01-18T19:49:22.302+0000] {taskinstance.py:1382} INFO - Executing <Task(PythonOperator): pipeline> on 2026-01-18 19:45:18.349786+00:00
+[2026-01-18T19:49:22.309+0000] {standard_task_runner.py:57} INFO - Started process 181 to run task
+[2026-01-18T19:49:22.313+0000] {standard_task_runner.py:84} INFO - Running: ['***', 'tasks', 'run', 'car_price_prediction', 'pipeline', 'manual__2026-01-18T19:45:18.349786+00:00', '--job-id', '13', '--raw', '--subdir', 'DAGS_FOLDER/hw_dag.py', '--cfg-path', '/tmp/tmpv4q1dcql']
+[2026-01-18T19:49:22.320+0000] {standard_task_runner.py:85} INFO - Job 13: Subtask pipeline
+[2026-01-18T19:49:22.387+0000] {task_command.py:416} INFO - Running <TaskInstance: car_price_prediction.pipeline manual__2026-01-18T19:45:18.349786+00:00 [running]> on host b2202385114b
+[2026-01-18T19:49:22.520+0000] {taskinstance.py:1662} INFO - Exporting env vars: AIRFLOW_CTX_DAG_OWNER='***' AIRFLOW_CTX_DAG_ID='car_price_prediction' AIRFLOW_CTX_TASK_ID='pipeline' AIRFLOW_CTX_EXECUTION_DATE='2026-01-18T19:45:18.349786+00:00' AIRFLOW_CTX_TRY_NUMBER='2' AIRFLOW_CTX_DAG_RUN_ID='manual__2026-01-18T19:45:18.349786+00:00'
+[2026-01-18T19:49:23.478+0000] {pipeline.py:125} INFO - model: LogisticRegression, acc_mean: 0.7591, acc_std: 0.0075
+[2026-01-18T19:49:48.581+0000] {pipeline.py:125} INFO - model: RandomForestClassifier, acc_mean: 0.7768, acc_std: 0.0041
+[2026-01-18T19:50:04.442+0000] {pipeline.py:125} INFO - model: SVC, acc_mean: 0.7871, acc_std: 0.0042
+[2026-01-18T19:50:04.443+0000] {pipeline.py:130} INFO - best model: SVC, accuracy: 0.7871
+[2026-01-18T19:50:07.610+0000] {taskinstance.py:1937} ERROR - Task failed with exception
+Traceback (most recent call last):
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 192, in execute
+    return_value = self.execute_callable()
+  File "/home/airflow/.local/lib/python3.8/site-packages/airflow/operators/python.py", line 209, in execute_callable
+    return self.python_callable(*self.op_args, **self.op_kwargs)
+  File "/opt/airflow/airflow_hw/modules/pipeline.py", line 135, in pipeline
+    with open(model_filename, 'wb') as file:
+PermissionError: [Errno 13] Permission denied: '/opt/airflow/airflow_hw/data/models/cars_pipe_202601181950.pkl'
+[2026-01-18T19:50:07.619+0000] {taskinstance.py:1400} INFO - Marking task as FAILED. dag_id=car_price_prediction, task_id=pipeline, execution_date=20260118T194518, start_date=20260118T194922, end_date=20260118T195007
+[2026-01-18T19:50:07.632+0000] {standard_task_runner.py:104} ERROR - Failed to execute job 13 for task pipeline ([Errno 13] Permission denied: '/opt/airflow/airflow_hw/data/models/cars_pipe_202601181950.pkl'; 181)
+[2026-01-18T19:50:07.685+0000] {local_task_job_runner.py:228} INFO - Task exited with return code 1
+[2026-01-18T19:50:07.708+0000] {taskinstance.py:2778} INFO - 0 downstream tasks scheduled from follow-on schedule check
